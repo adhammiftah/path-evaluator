@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA Supply Tools - JSON/XML Path Evaluator</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jsonpath-plus/modern"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>JSON/XML Path Evaluator</h1>
+        
+        <div class="format-controls">
+            <select id="formatType">
+                <option value="json">JSON</option>
+                <option value="xml">XML</option>
+            </select>
+            <button id="formatBtn">Format</button>
+            <button id="clearBtn">Clear</button>
+        </div>
+
+        <div class="main-container">
+            <div class="editor-container">
+                <div class="input-section">
+                    <h2>Input</h2>
+                    <textarea id="inputText" placeholder="Paste your JSON or XML here..."></textarea>
+                </div>
+                
+                <div class="output-section">
+                    <h2>Formatted Output</h2>
+                    <pre><code id="outputText" class="language-json"></code></pre>
+                </div>
+            </div>
+
+            <div class="path-evaluator">
+                <div class="path-controls">
+                    <h2>Path Evaluator</h2>
+                    <button id="addPathBtn">Add Path</button>
+                </div>
+                
+                <div class="paths-container" id="pathsContainer">
+                    <!-- Path entries will be added here dynamically -->
+                    <div class="path-entry">
+                        <div class="path-header">
+                            <input type="text" class="path-label" placeholder="Variable name">
+                            <button class="remove-path">×</button>
+                        </div>
+                        <input type="text" class="path-input" placeholder="Enter JSONPath or XPath">
+                        <div class="path-result"></div>
+                    </div>
+                </div>
+
+                <div class="evaluation-results">
+                    <h3>Results</h3>
+                    <pre><code id="evaluationResults" class="language-json"></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>
